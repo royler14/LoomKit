@@ -1,0 +1,33 @@
+<div id="wireEdit">
+<style>
+#wireEdit{margin:10px 0;font:13px/1.4 system-ui}#wireEdit [hidden]{display:none!important}
+#wireEdit button,#wireEdit input,#wireEdit select{box-sizing:border-box;font:inherit;width:100%;margin:2px 0;padding:5px;border:1px solid #80959d77;border-radius:6px;min-width:0}
+#wireEdit button{cursor:pointer}#wireEdit button:disabled{opacity:.42}
+#wireEdit button[data-id=toggle]{background:#08776c;color:white;font-weight:600;padding:8px}
+#wireEdit .wer{display:flex;gap:4px;align-items:center}#wireEdit .wer>*{flex:1}
+#wireEdit label,#wireEdit small{display:block;font:12px/1.35 system-ui;color:inherit;margin:5px 0}
+#wireEdit input[type=range]{accent-color:#079984;padding:0}
+#wireEdit [data-id=status]{font-weight:600}#wireEdit [data-id=warn]{color:#e57936;font-weight:600}
+</style>
+<button data-id="toggle">Править провода</button>
+<div data-id="panel" hidden>
+<small>Щёлкните по жиле возле пересечения. Вторую укажите с Shift или выберите из списка.</small>
+<select data-id="line" aria-label="Провод"></select>
+<div data-id="status"></div>
+<div data-id="actions" hidden>
+<label>Точка на проводе<input data-id="at" type="range" min="2" max="200"></label>
+<label>Опорная жила<select data-id="ref"></select></label>
+<div class="wer"><label>Ось<select data-id="axis"><option value="2">Z · высота</option><option value="0">X</option><option value="1">Y</option></select></label><label>Зазор, мм<input type="number" min="0" max="50" step=".5" value="1" data-id="gap"></label></div>
+<label><input type="checkbox" checked data-id="both" style="width:auto"> Можно двигать обе жилы</label><button data-id="swap" style="color:white;background:#08776c">Поменять порядок</button>
+<div class="wer"><button data-over="1">Выше</button><button data-over="-1">Ниже</button></div>
+<button data-id="tight">Сократить по оси</button>
+<small data-id="result"></small><small data-id="sweep"></small><small data-id="where"></small><small data-id="clearance"></small><small data-id="warn"></small><details data-id="hand"><summary>Ручная правка · тянуть мышью</summary><label>Радиус правки · <span data-id="width">28 мм</span><input data-id="span" type="range" min="8" max="100" value="28"></label>
+<div class="wer"><label>Шаг, мм<input type="number" min=".1" max="100" step=".5" value="2" data-id="step"></label></div>
+<div class="wer"><button data-step="X-">X−</button><button data-step="Y-">Y−</button><button data-step="Z-">Z−</button></div>
+<div class="wer"><button data-step="X+">X+</button><button data-step="Y+">Y+</button><button data-step="Z+">Z+</button></div>
+</details>
+</div>
+<div class="wer"><button data-id="undo">↶ Назад</button><button data-id="redo">↷ Вернуть</button></div>
+<button data-id="reset">Сбросить жилу</button>
+<small>Проверка с шагом 1 мм касается проводов. Проверьте радиусы и зазоры до деталей.</small>
+</div></div>

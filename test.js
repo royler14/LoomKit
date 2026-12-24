@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),kit=require('./')
+const spec=require('./example/panel.json'),assets={'rail.stl':fs.readFileSync(__dirname+'/example/rail.stl')}
+const make=s=>kit.compile(s,assets)
+const p=make(spec)
+assert.deepEqual(p.wires.map(w=>w.to),['cap.b','cap.a','cap.c','cap.d'])
+assert.deepEqual(kit.assign([[1,2,9],[2,8,7]]),[1,0])
+const length=q=>q.slice(1).reduce((s,v,i)=>s+Math.hypot(...v.map((x,j)=>x-q[i][j])),0)
+for(const frames of Object.values(p.frames))for(let i=0;i<4;i++){
+ const lens=frames.map(f=>length(f[i]))
+ assert(Math.max(...lens)-Math.min(...lens)<.001)
+}
+const change=o=>({...spec,wires:[{...spec.wires[0],...o}]})
+assert.throws(()=>make(change({length:10})),/требуется/)
+assert.throws(()=>make(change({net:'B'})),/цепь/)
+assert.throws(()=>make({...spec,wires:[...spec.wires,{...spec.wires[0],id:'extra'}]}),/Повторное/)
+const pair=make(require('./example/pair.json'))
+assert.equal(pair.wires.length,2)
+assert(length(pair.wires[0].points)>100)
+const rotated=structuredClone(spec)
+rotated.parts.rail.rotate=[0,0,90]
+const rotatedP=make(rotated)
+const x=kit.local(rotatedP.transforms.rail,rotatedP.wires[0].points[0],[0,0,1])
+assert(Math.hypot(...x.at.map((a,i)=>a-[10,7,10][i]))<1e-6)
+assert(kit.html({...pair,title:'</script>TEST'}).includes('\\u003c/script>TEST'))
+console.log('OK · STL, assignment, paths, lengths, checks, twist, local coordinates, HTML')

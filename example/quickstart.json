@@ -1,0 +1,16 @@
+{
+  "title": "Signal bridge",
+  "heights": [20, 40, 60],
+  "height": 40,
+  "parts": {
+    "input": { "file": "rail.stl", "ports": {
+      "out": { "at": [20, 7, 10], "dir": [0, 0, 1] }
+    }},
+    "output": { "file": "rail.stl", "at": [0, 20, 45], "moving": true, "color": "db8727", "ports": {
+      "in": { "at": [70, 7, 0], "dir": [0, 0, -1] }
+    }}
+  },
+  "wires": [
+    { "id": "A1", "from": "input.out", "to": "output.in", "net": "A", "d": 3, "slack": 8 }
+  ]
+}
