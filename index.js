@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path')
 const api=require('./loom.js')
-const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^\uFEFF/,'')
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 function html(project){
  const blob='window.importURL=URL.createObjectURL(new Blob(['+JSON.stringify(read('runtime/import.js'))+"],{type:'text/javascript'}));\n"
  const code=blob+['loom','runtime/engine','runtime/wire-edit','runtime/tube','runtime/viewer','runtime/connect','runtime/dock','runtime/classic','runtime/selection','runtime/io'].map(f=>read(f+'.js')).join('\n;\n')
